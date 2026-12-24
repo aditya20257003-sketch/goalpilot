@@ -2,7 +2,7 @@
 
 A clickable concept prototype of goal-first investing for young earners, made for PMx 2027, Round 1.
 
-Live demo: https://adityaranjan1895.github.io/goalpilot/
+Live demo: https://aditya20257003-sketch.github.io/goalpilot/
 
 The sample user
 
