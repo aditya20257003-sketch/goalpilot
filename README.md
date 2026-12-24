@@ -1,41 +1,52 @@
 # goalpilot
 
-A clickable concept prototype of goal-first investing for young earners, made for PMx 2027, Round 1.
+Goal-first investing for young earners. Tell GoalPilot what you want to buy and when. It works out what to put aside each month, shows whether you are on track, and helps you respond when things change.
 
 Live demo: https://aditya20257003-sketch.github.io/goalpilot/
 
-The sample user
+Who it is for
 
-Aarav, 23, from Indore, earns ₹35,000 a month. He has ₹40,000 saved and wants a bike in 24 months. It costs ₹1,20,000 today and is expected to cost ₹1,32,300 by then.
+Anyone saving for a goal 6 to 36 months away, such as a bike, laptop, trip or course.
 
-What to try
-Check the goal: at ₹3,000 a month he is ₹9,593 short, even with everything in debt funds.
-Approve the ₹3,400 plan.
-At month 12, test each moment that matters:
-Moment	What the product does	Projected result
-Shares rise 25%	Asks to move equity into debt	₹1,34,657 against ₹1,32,300
-Bike price rises 10%	Offers ₹3,900 a month	₹1,39,154 against ₹1,38,600
-Bike price rises 10%	Or offers buying 2 months later	₹1,41,333 against ₹1,39,732
-Rate cut at month 6	Advises no change	₹1,32,260, only ₹40 short
+What you can do
+Set any goal: enter the price, time, savings, monthly deposit and income.
+Check feasibility: see the future price, your projected money and any shortfall.
+Close a gap: deposit more, buy later or choose a cheaper model.
+Test moments that matter: market rally, market crash, price rise, rate cut or job loss.
+Stay in control: no plan change happens until you approve it.
+Ask in simple words: for example, laptop 80k in 1 year.
+Learn the basics: understand debt and equity funds.
+How to try it
+Open the live demo. It starts with sample figures.
+Tap Edit goal and enter your own numbers.
+Tap Calculate my plan.
+Tap Test a moment that matters and pick an event.
+How allocation works
 
-To open the approval screen directly, add #rally to the end of the link.
+Plans use debt funds by default. Equity is optional and needs your consent.
 
-Allocation plan
-Months	Debt	Equity
-1–12	85%	15%
-13–18	90%	10%
-19–24	100%	0%
-Assumptions
-The bike price rises 5% a year unless a scenario says otherwise.
-Debt funds return 7% a year. Planning assumes equity earns the same, with no extra return.
-Deposits are made at the end of each month, earn simple interest within the year and compound once a year.
+Time left	Debt	Equity (if opted in)
+More than 12 months	85%	15%
+7 to 12 months	90%	10%
+6 months or less	100%	0%
+
+A shortfall is never solved by adding more equity.
+
+How it calculates
+Target: today’s price, increased by the yearly price rise.
+Growth: deposits are made at month end, earn simple interest within the year and compound once a year.
+Required deposit: rounded up to the next ₹100.
+Equity: projections assume it earns the same as debt, with no extra return.
+Loss estimate: based on a 30% market fall.
 Taxes, fees and exit loads are ignored.
-What this prototype is
+Limitations
 
-It is a single HTML file that shows the user journey. The figures are pre-calculated for Aarav, and there is no live AI, market data, backend or money movement.
+This is a concept prototype. Calculations run in your browser, and the assistant follows simple text rules rather than live AI. It has no live market data, saved accounts or money movement, so refreshing the page resets it.
 
-All figures are hypothetical. This is not investment advice or a promise of returns.
+Projections are not guaranteed and this is not investment advice.
 
 Run it locally
 
 Download index.html and open it in any browser.
+
+Built for PMx 2027.
