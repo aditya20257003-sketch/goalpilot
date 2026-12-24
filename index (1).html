@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoalPilot: Aarav’s bike goal prototype</title>
+<meta name="claude:search" content="Clickable concept prototype of a goal-first investing app. A sample user plans for a bike, sees the shortfall, approves a plan and reviews changes after a market rally, price rise or rate cut. Phone-style screens with a goal meter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hind:wght@400;600&display=swap">
+<style>
+:root{--bg:#e6e9f5;--card:#fff;--ink:#1d1b45;--mute:#5d5b7d;--line:#d5d6e8;--acc:#4b35c4;--on:#fff;--good:#0b7a55;--warn:#a8480a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12112a;--card:#1e1c3d;--ink:#eeedfb;--mute:#aeacd0;--line:#37345f;--acc:#a898ff;--on:#17153a;--good:#59d3a4;--warn:#ffad6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif}
+main{max-width:390px;margin:16px auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;min-height:720px}
+h1{font:700 27px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:16px 0 8px}
+nav{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+a{color:var(--acc)}
+p{margin:8px 0}small{color:var(--mute);display:block}
+.meter{margin:14px 0}.meter div{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
+dl{margin:12px 0}dl p{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;margin:0}
+button{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid var(--acc);border-radius:12px;background:var(--acc);color:var(--on);font:600 16px Hind,system-ui,sans-serif;cursor:pointer}
+button.alt{background:none;color:var(--acc)}button:disabled{opacity:.4;cursor:default}
+.good{color:var(--good);font-weight:600}.warn{color:var(--warn);font-weight:600}
+label{display:flex;gap:10px;align-items:flex-start;margin-top:14px}input{margin-top:5px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 16px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<footer>Concept prototype for PMx 2027. Sample user and hypothetical figures, not investment advice.</footer>
+<script>
+const rows=a=>'<dl>'+a.map(r=>`<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('')+'</dl>';
+const btn=(t,to,c='')=>`<button class="${c}" data-go="${to}">${t}</button>`;
+const meter=(v,t,label)=>`<div class="meter"><small>${label}: ₹${v.toLocaleString('en-IN')} of ₹${t.toLocaleString('en-IN')}</small><div><i style="width:${Math.min(100,v/t*100)}%"></i></div></div>`;
+const S={
+goal:()=>`<h1>What are you saving for, Aarav?</h1><p>You said: “2 saal mein bike chahiye”</p>${rows([['Goal','Bike'],['Price today','₹1,20,000'],['Price in 24 months','₹1,32,300'],['Saved so far','₹40,000'],['You can add','₹3,000 a month']])}<small>Assumes the price rises 5% a year.</small>${btn('Check my plan','check')}`,
+check:()=>`<h1>At ₹3,000 a month, you’ll fall short</h1>${meter(122707,132300,'Projected, all in debt funds')}<p class="warn">₹9,593 short</p><p>Adding ₹400 a month closes the gap. You could also buy later or pick a cheaper bike.</p>${btn('See the ₹3,400 plan','plan')}`,
+plan:()=>`<h1>Your plan: ₹3,400 a month</h1>${meter(132962,132300,'Projected at 7% a year')}${rows([['Months 1–12','85% debt, 15% equity'],['Months 13–18','90% debt, 10% equity'],['Months 19–24','100% debt']])}<p>Equity can fall. A 30% drop at month 12 would cost you about <b>₹3,821</b>.</p><small>Returns are not guaranteed.</small><label><input type="checkbox" id="ok">I understand I can lose money in equity.</label><button data-go="progress" id="go" disabled>Approve plan</button>`,
+progress:()=>`<h1>Month 12: on track</h1>${meter(84909,132300,'Money today')}${rows([['Debt funds','₹72,173'],['Equity funds','₹12,736']])}<p>Try a moment that matters:</p>${btn('Shares rise 25%','rally')}${btn('Bike price rises 10%','price','alt')}${btn('Replay: rate cut at month 6','rate','alt')}`,
+rally:()=>`<h1>Lock in your bike money?</h1><p>Shares rose 25%. You’re ₹1,585 ahead of plan.</p>${meter(86494,132300,'Money today')}${rows([['Debt: now → after','₹72,173 → ₹86,494'],['Equity: now → after','₹14,321 → ₹0'],['Projected at month 24','₹1,34,657']])}<p><b>Why:</b> you can now reach your goal without equity.</p><p><b>Trade-off:</b> if shares keep rising, you won’t gain from it.</p><small>Nothing moves until you approve.</small>${btn('Approve move','moved')}${btn('Not now','kept','alt')}`,
+moved:()=>`<h1>Done. ₹14,321 moved to debt</h1>${meter(134657,132300,'Projected')}<p class="good">₹2,357 more than you need. Keep adding ₹3,400.</p>${btn('Back to month 12','progress')}`,
+kept:()=>`<h1>No change made</h1><p>₹14,321 stays in equity. A 30% fall would cost about <b>₹4,296</b>.</p><p>We’ll ask again at month 13.</p>${btn('Review the change again','rally')}${btn('Back to month 12','progress','alt')}`,
+price:()=>`<h1>Your bike will cost ₹6,300 more</h1>${meter(132962,138600,'Projected')}<p class="warn">₹5,638 short</p><p>We won’t add equity to chase the gap. Choose one:</p>${btn('Approve ₹3,900 a month','raised')}${btn('Buy 2 months later','later','alt')}`,
+raised:()=>`<h1>Approved: ₹3,900 a month</h1>${meter(139154,138600,'Projected')}<p class="good">Your goal date stays the same.</p>${btn('Back to month 12','progress')}`,
+later:()=>`<h1>Approved: buy at month 26</h1>${meter(141333,139732,'Projected')}<p class="good">You keep adding ₹3,400.</p>${btn('Back to month 12','progress')}`,
+rate:()=>`<h1>Rates fell. No action needed</h1><p>At month 6, the debt return drops from 7% to 6.5%.</p>${meter(132260,132300,'Projected')}<p>You’re only ₹40 short. Cover it in your last month.</p>${btn('Back to month 12','progress')}`
+};
+const app=document.getElementById('app');
+function show(){
+const k=location.hash.slice(1),id=Object.hasOwn(S,k)?k:'goal';
+app.innerHTML=`<nav><b>GoalPilot</b><a href="#goal">Restart demo</a></nav>`+S[id]();
+scrollTo(0,0);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+app.addEventListener('change',e=>{if(e.target.id==='ok')document.getElementById('go').disabled=!e.target.checked});
+addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
