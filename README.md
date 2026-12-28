@@ -41,12 +41,16 @@ Loss estimate: based on a 30% market fall.
 Taxes, fees and exit loads are ignored.
 Limitations
 
-This is a concept prototype. Calculations run in your browser, and the assistant follows simple text rules rather than live AI. It has no live market data, saved accounts or money movement, so refreshing the page resets it.
+This is a concept prototype. Calculations run in your browser. Gemini reads your message and words the reply, and fixed rules work out every amount. If Gemini is down, the assistant reads set phrases instead. It has no live market data, saved accounts or money movement, so refreshing the page resets it.
 
 Projections are not guaranteed and this is not investment advice.
 
 Run it locally
 
-Download index.html and open it in any browser.
+Download index.html and open it in any browser. Without the server it runs on set phrases.
+
+Live AI set-up
+
+The Gemini call is in api/goalpilot.js and runs on Vercel. Add your key there as GEMINI_API_KEY, then put your Vercel address in AI_HOST near the top of the script in index.html. Never put the key in index.html.
 
 Built for PMx 2027.
